@@ -222,9 +222,9 @@ local blink_cmp_setup = function()
         keymap = {
             preset = 'default',
             ['<C-n>'] = { 'select_next', 'fallback' },
-            ['<Tab>'] = { 'select_next', 'fallback' },
             ['<C-p>'] = { 'select_prev', 'fallback' },
-            ['<S-Tab>'] = { 'select_prev', 'fallback' },
+            ['<Tab>'] = { 'snippet_forward', 'select_next', 'fallback' },
+            ['<S-Tab>'] = { 'snippet_backward', 'select_prev', 'fallback' },
             ['<CR>'] = { 'select_and_accept', 'fallback' },
         },
         cmdline = { enabled = true },
