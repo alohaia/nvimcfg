@@ -1254,6 +1254,26 @@ end
 
 vim.pack.add(plugin_spcs, { load = selective_load })
 
+-- implement the `build` option
+vim.api.nvim_create_autocmd('PackChanged', { callback = function(ev)
+    local spec, kind = ev.data.spec, ev.data.kind
+    local build = spec.data and spec.data.build
+    if not build or (kind ~= 'install' and kind ~= 'update') then
+        return
+    end
+
+    -- plugins won't be added automatically when first installed
+    if not ev.data.active then
+        vim.cmd.packadd({ spec.name, bang = true })
+    end
+
+    local ok, err = pcall(build)
+    if not ok then
+        vim.notify(('plugin %s build failed: %s'):format(spec.name, err),
+            vim.log.levels.ERROR)
+    end
+end})
+
 ---------------------
 -- builtin plugins --
 ---------------------
