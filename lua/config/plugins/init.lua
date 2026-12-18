@@ -1363,15 +1363,3 @@ require("vim._core.ui2").enable {
         },
     },
 }
-
-
--------------------------
---- vim.pack mappings ---
--------------------------
-vim.api.nvim_create_user_command("PackUpdate", function(args)
-    vim.pack.update(nil, { force = args.bang })
-end, {
-    desc = "Update packages",
-    force = true,
-    bang = true,
-})
