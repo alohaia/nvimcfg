@@ -1188,7 +1188,7 @@ local plugin_spcs = {
     gh('tpope/vim-fugitive'),
 
     -- highlight
-    spc_treesitter,                                         -- !
+    spc_treesitter,
     { src = gh('nvim-treesitter/nvim-treesitter-textobjects'), version = 'main'},
     { src = gh('nvim-treesitter/nvim-treesitter-context'), data = {
         config = function()
@@ -1218,9 +1218,17 @@ local plugin_spcs = {
 
     -- AI assistant
     { src = gh 'ravitemer/mcphub.nvim', data = {
+        build = 'bundled_build.lua',
         config = function()
             require("mcphub").setup({
-                port = 37373
+                config = vim.fn.expand("~/.config/mcphub/servers.json"),
+                port = 37373,
+                use_bundled_binary = true, -- use mcphub installed by  bundled_build.lua
+                workspace = {
+                    enabled = true,
+                    look_for = { ".mcphub/servers.json", ".vscode/mcp.json", ".cursor/mcp.json" },
+                    reload_on_dir_changed = true,
+                },
             })
         end
     }},
@@ -1254,25 +1262,77 @@ end
 
 vim.pack.add(plugin_spcs, { load = selective_load })
 
--- implement the `build` option
-vim.api.nvim_create_autocmd('PackChanged', { callback = function(ev)
-    local spec, kind = ev.data.spec, ev.data.kind
+--------------------------
+--- plugin build hooks ---
+--------------------------
+local run_build = function(spec, path)
     local build = spec.data and spec.data.build
-    if not build or (kind ~= 'install' and kind ~= 'update') then
+    if not build then
         return
     end
 
-    -- plugins won't be added automatically when first installed
-    if not ev.data.active then
-        vim.cmd.packadd({ spec.name, bang = true })
+    -- script under plugin root: 'build.lua'
+    if type(build) == 'string' then
+        local script = vim.fs.joinpath(path, build)
+        assert(vim.fn.filereadable(script) == 1, ('build script not found: %s'):format(script))
+        return dofile(script)
     end
 
-    local ok, err = pcall(build)
-    if not ok then
-        vim.notify(('plugin %s build failed: %s'):format(spec.name, err),
-            vim.log.levels.ERROR)
+    -- external command, cwd is relative to plugin root: { cmd = { 'make' }, cwd = '.', env = {} }
+    if type(build) == 'table' then
+        local cmd = type(build.cmd) == 'string' and { build.cmd } or build.cmd
+        assert(type(cmd) == 'table' and #cmd > 0, 'build.cmd must be a string or a non-empty list')
+
+        local cwd = path
+        if build.cwd then
+            cwd = vim.startswith(build.cwd, '/') and build.cwd or vim.fs.joinpath(path, build.cwd)
+        end
+
+        local result = vim.system(cmd, {
+            cwd = cwd,
+            env = build.env,
+            text = true,
+            timeout = build.timeout -- in ms, nil for no time-limit
+        }):wait()
+
+        if result.code ~= 0 or result.signal ~= 0 then
+            local why = result.code == 124 and 'timed out'
+            or (result.signal ~= 0 and ('killed by signal ' .. result.signal))
+            or ('exit ' .. tostring(result.code))
+            error(('`%s` %s: %s'):format(
+                table.concat(cmd, ' '), why, vim.trim(result.stderr or '')), 0)
+        end
+        return result
     end
-end})
+
+    -- default, custom function: function(path, spec) ... end
+    assert(type(build) == 'function', ('invalid build type: %s'):format(type(build)))
+    return build(path, spec)
+end
+
+vim.api.nvim_create_autocmd('PackChanged', {
+    callback = function(ev)
+        local spec, kind, path = ev.data.spec, ev.data.kind, ev.data.path
+        if kind ~= 'install' and kind ~= 'update' then
+            return
+        end
+        if not (spec.data and spec.data.build) then
+            return
+        end
+
+        -- plugin is not added to 'runtimepath' when first installed.
+        -- bang: only add to rtp, not source plugin files
+        if not ev.data.active then
+            vim.cmd.packadd({ spec.name, bang = true })
+        end
+
+        local ok, err = pcall(run_build, spec, path)
+        if not ok then
+            vim.notify(('build failed for %s: %s'):format(spec.name, err),
+                vim.log.levels.ERROR)
+        end
+    end,
+})
 
 ---------------------
 -- builtin plugins --
