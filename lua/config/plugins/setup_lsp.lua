@@ -136,6 +136,7 @@ local servers = {
             Lua = {}
         }
     },
+    zls = {},
     vimls = {},
     racket_langserver = {}, -- For SICP
     foam_ls = {},
