@@ -1,0 +1,33 @@
+{
+    "basic structure": {
+        "prefix": "Vue",
+        "body": [
+            "<template>",
+            "  $1",
+            "</template>",
+            "",
+            "<script>",
+            "export default {",
+            "  name: '',",
+            "  props: {",
+            "  },",
+            "  data: function() {",
+            "    return {",
+            "    }",
+            "  },",
+            "  computed: {",
+            "  },",
+            "  methods: {",
+            "  },",
+            "  components: {",
+            "  },",
+            "}",
+            "</script>",
+            "",
+            "<style>",
+            "",
+            "</style>"
+        ],
+        "description": "basic structure"
+    }
+}

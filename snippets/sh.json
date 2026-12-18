@@ -1,0 +1,9 @@
+{
+    "Highlight": {
+        "prefix": "hi",
+        "body": [
+            "\\033[1;${2:color};40m${1:${TM_SELECTED_TEXT:string}}\\033[0m$0"
+        ],
+        "description": "Highlight"
+    }
+}

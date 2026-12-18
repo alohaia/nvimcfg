@@ -1,0 +1,38 @@
+{
+    "Create function with document (Google style)": {
+        "prefix": "deff",
+        "body": [
+            "def ${1:func}(${2:arg1}: ${3:arg1_type}${4}) -> ${5:None}:",
+            "\t\"\"\"${6:Short description here, following details below}",
+            "",
+            "\tArgs:",
+            "\t\t$2:${7:arg1_desc}${8}",
+            "",
+            "\tReturns:",
+            "\t\t${9}",
+            "",
+            "\tRaises:",
+            "\t\t${10}",
+            "\t\"\"\"",
+            "\t$0"
+        ],
+        "description": "Create function with document (Google style)"
+    },
+    "Function document (Google style)": {
+        "prefix": "fdoc",
+        "body": [
+            "\"\"\"${1:Short description here, following details below}",
+            "",
+            "Args:",
+            "\t${2:arg1}:${3:arg1_desc}${4}",
+            "",
+            "Returns:",
+            "\t${5}",
+            "",
+            "Raises:",
+            "\t${6}",
+            "\"\"\"$0"
+        ],
+        "description": "Function document (Google style)"
+    }
+}

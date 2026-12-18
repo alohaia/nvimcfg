@@ -1,0 +1,16 @@
+{
+    "trimed tag": {
+        "prefix": "--",
+        "body": [
+            "{{- ${1:${TM_SELECTED_TEXT}} -}}${0}"
+        ],
+        "description": "trimed tag"
+    },
+    "comment tag": {
+        "prefix": "cc",
+        "body": [
+            "{{- /* ${1:${TM_SELECTED_TEXT}} */ -}}${0}"
+        ],
+        "description": "comment tag"
+    }
+}

@@ -225,7 +225,7 @@ local blink_cmp_setup = function()
             ['<Tab>'] = { 'select_next', 'fallback' },
             ['<C-p>'] = { 'select_prev', 'fallback' },
             ['<S-Tab>'] = { 'select_prev', 'fallback' },
-            ['<CR>'] = { 'accept', 'fallback' },
+            ['<CR>'] = { 'select_and_accept', 'fallback' },
         },
         cmdline = { enabled = true },
         completion = {
@@ -255,6 +255,9 @@ local blink_cmp_setup = function()
                         -- the following is just an example, you should only enable the frameworks that you use
                         extended_filetypes = {
                             markdown = { 'jekyll' },
+                            rmd = { 'markdown' },
+                            vue = { 'html' },
+                            gohtmltmpl = { 'html' },
                             sh = { 'shelldoc' },
                             php = { 'phpdoc' },
                             cpp = { 'unreal' }

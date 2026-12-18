@@ -1,0 +1,83 @@
+{
+    "Basic html content": {
+        "prefix": "html:5",
+        "body": [
+            "<!DOCTYPE html>",
+            "<html lang=\"en\">",
+            "<head>",
+            "\t<meta charset=\"UTF-8\">",
+            "\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+            "\t<meta name=\"viewport\" content=\"width=${1:divice-width}, initial-scale=1.0\">",
+            "\t<title>${2:Document}</title>",
+            "</head>",
+            "<body>",
+            "\t$0",
+            "</body>",
+            "</html>"
+        ],
+        "description": "Basic html content"
+    },
+    "html tags": {
+        "prefix": "tag",
+        "body": [
+            "<${1}>${2:${TM_SELECTED_TEXT}}</$1>$0"
+        ],
+        "description": "html tags"
+    },
+    "input tag": {
+        "prefix": "input",
+        "body": [
+            "<input type=\"${1:text}\"$2>"
+        ],
+        "description": "input tag"
+    },
+    "input tag(text)": {
+        "prefix": "input:text",
+        "body": [
+            "<input type=\"text\" name=\"$1\"$2>"
+        ],
+        "description": "input tag(text)"
+    },
+    "input tag(button)": {
+        "prefix": "input:button",
+        "body": [
+            "<input type=\"button\" value=\"$1\"$2>"
+        ],
+        "description": "input tag(button)"
+    },
+    "style tag": {
+        "prefix": "style",
+        "body": [
+            "<style>$1</style>"
+        ],
+        "description": "style tag"
+    },
+    "style tag(with src)": {
+        "prefix": "style:src",
+        "body": [
+            "<style src=\"$1\">$2</style>"
+        ],
+        "description": "style tag(with src)"
+    },
+    "script tag": {
+        "prefix": "script",
+        "body": [
+            "<script>$1</script>"
+        ],
+        "description": "script tag"
+    },
+    "script tag(with src)": {
+        "prefix": "script:src",
+        "body": [
+            "<script src=\"$1\">$2</script>"
+        ],
+        "description": "script tag(with src)"
+    },
+    "anchor tag": {
+        "prefix": "a",
+        "body": [
+            "<a href=\"$1\">$2</a>"
+        ],
+        "description": "anchor tag"
+    }
+}

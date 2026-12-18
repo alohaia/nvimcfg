@@ -1,12 +1,10 @@
 {
     "File name": {
         "prefix": "file",
-        "body": ["$TM_FILENAME"],
+        "body": [
+            "$TM_FILENAME"
+        ],
         "description": "Current file name with suffix"
-    },
-    "Anchor": {
-        "prefix": "anc",
-        "body": ["[${1:${VISUAL}}](#${2:$1/\\s+/-/g})$0"]
     },
     "Equation": {
         "prefix": "equ",
@@ -19,9 +17,10 @@
     },
     "Equation reference": {
         "prefix": "eqr",
-        "body": ["\\$\\eqref{eq:${1:label}}$0\\$"]
+        "body": [
+            "\\$\\eqref{eq:${1:label}}$0\\$"
+        ]
     },
-
     "Mermaid flowchart": {
         "prefix": "mer",
         "body": [
@@ -31,9 +30,388 @@
             "```"
         ]
     },
-
-    "[Hugo]Horizontal list": {
+    "heading 1": {
+        "prefix": "h1",
+        "body": [
+            "# ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 1"
+    },
+    "heading 2": {
+        "prefix": "h2",
+        "body": [
+            "## ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 2"
+    },
+    "heading 3": {
+        "prefix": "h3",
+        "body": [
+            "### ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 3"
+    },
+    "heading 4": {
+        "prefix": "h4",
+        "body": [
+            "#### ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 4"
+    },
+    "heading 5": {
+        "prefix": "h5",
+        "body": [
+            "##### ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 5"
+    },
+    "heading 6": {
+        "prefix": "h6",
+        "body": [
+            "###### ${0:${TM_SELECTED_TEXT}}"
+        ],
+        "description": "heading 6"
+    },
+    "inline code": {
+        "prefix": "icd",
+        "body": [
+            "`${1:${TM_SELECTED_TEXT}}`$0"
+        ],
+        "description": "inline code"
+    },
+    "Code block": {
+        "prefix": "mcd",
+        "body": [
+            "```${1:txt}",
+            "${2:${TM_SELECTED_TEXT}}",
+            "```$0"
+        ],
+        "description": "Code block"
+    },
+    "Math block": {
+        "prefix": "MM",
+        "body": [
+            "\\$\\$${1:${TM_SELECTED_TEXT}}",
+            "\\,.\\$\\$$0"
+        ],
+        "description": "Math block"
+    },
+    "Inline math": {
+        "prefix": "mm",
+        "body": [
+            "\\$\\$${1:${TM_SELECTED_TEXT}}\\$\\$$0"
+        ],
+        "description": "Inline math"
+    },
+    "Bold text": {
+        "prefix": "\u0002",
+        "body": [
+            "**${1:${TM_SELECTED_TEXT}}**$0"
+        ],
+        "description": "Bold text"
+    },
+    "Bold text (2)": {
+        "prefix": "bb",
+        "body": [
+            "**${1:${TM_SELECTED_TEXT}}**$0"
+        ],
+        "description": "Bold text"
+    },
+    "emphasised text": {
+        "prefix": "ii",
+        "body": [
+            "*${1:${TM_SELECTED_TEXT}}*$0"
+        ],
+        "description": "emphasised text"
+    },
+    "italic text": {
+        "prefix": "II",
+        "body": [
+            "<i>${1:${TM_SELECTED_TEXT}}</i>$0"
+        ],
+        "description": "italic text"
+    },
+    "italic bold text": {
+        "prefix": "ib",
+        "body": [
+            "***${1:${TM_SELECTED_TEXT}}***$0"
+        ],
+        "description": "italic bold text"
+    },
+    "insert": {
+        "prefix": "ins",
+        "body": [
+            "<ins>${1:${TM_SELECTED_TEXT}}</ins>$0"
+        ],
+        "description": "insert"
+    },
+    "deleted line": {
+        "prefix": "del",
+        "body": [
+            "~~${1:${TM_SELECTED_TEXT}}~~$0"
+        ],
+        "description": "deleted line"
+    },
+    "subscript": {
+        "prefix": "sub",
+        "body": [
+            "<sub>${1:${TM_SELECTED_TEXT}}</sub>$0"
+        ],
+        "description": "subscript"
+    },
+    "subscript (2)": {
+        "prefix": "sup",
+        "body": [
+            "<sup>${1:${TM_SELECTED_TEXT}}</sup>$0"
+        ],
+        "description": "subscript"
+    },
+    "highlight": {
+        "prefix": "===",
+        "body": [
+            "<mark>${1:${TM_SELECTED_TEXT}}</mark>$0"
+        ],
+        "description": "highlight"
+    },
+    "kbd tag": {
+        "prefix": "kbd",
+        "body": [
+            "<kbd>${1:${TM_SELECTED_TEXT}}</kbd>$0"
+        ],
+        "description": "kbd tag"
+    },
+    "anchor": {
+        "prefix": "anc",
+        "body": [
+            "[${1:${TM_SELECTED_TEXT}}](#${2})$0"
+        ],
+        "description": "anchor"
+    },
+    "link": {
+        "prefix": "ln",
+        "body": [
+            "[${1:${TM_SELECTED_TEXT}}](${2})$0"
+        ],
+        "description": "link"
+    },
+    "primary tag": {
+        "prefix": "tag",
+        "body": [
+            "{{< ${1:tag} ${2} >}}$0"
+        ],
+        "description": "primary tag"
+    },
+    "primary tag (2)": {
+        "prefix": "tags",
+        "body": [
+            "{{< ${1:tag} >}}${2:${TM_SELECTED_TEXT}}{{< /$1 >}}$0"
+        ],
+        "description": "primary tag"
+    },
+    "hugo hyperlink": {
+        "prefix": "lk",
+        "body": [
+            "[${1:${TM_SELECTED_TEXT}}]({{< relref \"${2:${TM_SELECTED_TEXT}}\" >}})$0"
+        ],
+        "description": "hugo hyperlink"
+    },
+    "raw markdown hyperlink": {
+        "prefix": "link",
+        "body": [
+            "[${1:${TM_SELECTED_TEXT}}]($2)$0"
+        ],
+        "description": "raw markdown hyperlink"
+    },
+    "hugo ref shortcode": {
+        "prefix": "ref",
+        "body": [
+            "{{< ref \"${2:$1}\" >}}$0"
+        ],
+        "description": "hugo ref shortcode"
+    },
+    "hugo relref shortcode": {
+        "prefix": "rrf",
+        "body": [
+            "{{< relref \"${2:$1}\" >}}$0"
+        ],
+        "description": "hugo relref shortcode"
+    },
+    "hugo figure shortcode": {
+        "prefix": "fig",
+        "body": [
+            "{{< figure src=\"${1}.${2|png,svg,jpg|}\" title=\"${3}\" style=\"${4|normal,right,left,float-left,float-right|}\" >}}$0"
+        ],
+        "description": "hugo figure shortcode"
+    },
+    "tab": {
+        "prefix": "tab",
+        "body": [
+            "{{< tab style=\"${1|default,success,primary,info,warning,danger,error|}\" summary=\"${2}\" details=${3|true,false|} >}}",
+            "${0:${TM_SELECTED_TEXT}}",
+            "{{< /tab >}}"
+        ],
+        "description": "tab"
+    },
+    "card": {
+        "prefix": "card",
+        "body": [
+            "{{< card style=\"${1|default,success,primary,info,warning,danger,error|}\" src=\"${2}\" details=${3|true,false|} >}}$0"
+        ],
+        "description": "card"
+    },
+    "horizontal list": {
         "prefix": "hzl",
-        "body": "{{< hzl >}}${1:${VISUAL}}{{< /hzl >}}"
+        "body": [
+            "{{< hzl >}}${1:${TM_SELECTED_TEXT}}{{< /hzl >}}$0"
+        ],
+        "description": "horizontal list"
+    },
+    "hidden text": {
+        "prefix": "hdt",
+        "body": [
+            "{{< hdt \"${1:${TM_SELECTED_TEXT}}\" >}}$0"
+        ],
+        "description": "hidden text"
+    },
+    "table with title and caption": {
+        "prefix": "tbl",
+        "body": [
+            "{{< table title=\"${1}\" id=\"tbl_${1}\" >}}",
+            "${0:${TM_SELECTED_TEXT}}",
+            "{{< /table >}}"
+        ],
+        "description": "table with title and caption"
+    },
+    "table cell": {
+        "prefix": "tc",
+        "body": [
+            "{{< tc ${1} >}}${2:${TM_SELECTED_TEXT}}{{< /tc >}}$0"
+        ],
+        "description": "table cell"
+    },
+    "table cell left": {
+        "prefix": "tcl",
+        "body": [
+            "{{< tc left >}}${1:${TM_SELECTED_TEXT}}{{< /tc >}}$0"
+        ],
+        "description": "table cell left"
+    },
+    "table cell right": {
+        "prefix": "tcr",
+        "body": [
+            "{{< tc right >}}${1:${TM_SELECTED_TEXT}}{{< /tc >}}$0"
+        ],
+        "description": "table cell right"
+    },
+    "see also": {
+        "prefix": "sa",
+        "body": [
+            "{{< sa >}}${1:${TM_SELECTED_TEXT}}{{< /sa >}}$0"
+        ],
+        "description": "see also"
+    },
+    "note": {
+        "prefix": "nn",
+        "body": [
+            "{{< note \"${2:note}\" \"${3:class}\" >}}${1:${TM_SELECTED_TEXT}}{{< /note >}}$0"
+        ],
+        "description": "note"
+    },
+    "exam note": {
+        "prefix": "nex",
+        "body": [
+            "{{< note \"${2:year}NO${3}${4:type}\" \"exam\" >}}${1:${TM_SELECTED_TEXT}}{{< /note >}}$0"
+        ],
+        "description": "exam note"
+    },
+    "blockquote": {
+        "prefix": "bq",
+        "body": [
+            "{{< quote author=\"${1}\" work=\"${2}\" style=\"${3|align-left,align-center,align-right|}\" >}}",
+            "$0",
+            "{{< /quote >}}"
+        ],
+        "description": "blockquote"
+    },
+    "section heading": {
+        "prefix": "sch",
+        "body": [
+            "{{< section >}}${1:${TM_SELECTED_TEXT}}{{< /section >}}$0"
+        ],
+        "description": "section heading"
+    },
+    "kroki": {
+        "prefix": "kk",
+        "body": [
+            "{{< kroki type=\"${1|actdiag,blockdiag,bpmn,bytefield,ditaa,erd,graphviz,mermaid,nomnoml,nwdiag,packetdiag,pikchr,plantuml,rackdiag,seqdiag,svgbob,umlet,vega,vegalite,wavedrom,excalidraw|}\" title=\"${2:title}\" >}}",
+            "$0",
+            "{{< /kroki >}}"
+        ],
+        "description": "kroki"
+    },
+    "kroki code block": {
+        "prefix": "kcb",
+        "body": [
+            "```kroki {type=\"${1|actdiag,blockdiag,bpmn,bytefield,ditaa,erd,graphviz,mermaid,nomnoml,nwdiag,packetdiag,pikchr,plantuml,rackdiag,seqdiag,svgbob,umlet,vega,vegalite,wavedrom,excalidraw|}\" title=\"${2:title}\" }",
+            "${0:${TM_SELECTED_TEXT}}",
+            "```"
+        ],
+        "description": "kroki code block"
+    },
+    "bilibili video": {
+        "prefix": "bili",
+        "body": [
+            "{{< bilibili id=\"${1}\" >}}"
+        ],
+        "description": "bilibili video"
+    },
+    "refmark": {
+        "prefix": "rm",
+        "body": [
+            "{{< refmark ${1|mark,ref|} \"${2:text:ref}\" >}}$0"
+        ],
+        "description": "refmark"
+    },
+    "refmark mark": {
+        "prefix": "rmm",
+        "body": [
+            "{{< refmark mark \"${2:text:ref}\" >}}$0"
+        ],
+        "description": "refmark mark"
+    },
+    "refmark ref": {
+        "prefix": "rmr",
+        "body": [
+            "{{< refmark ref \"${2:text&text1:ref1...}\" >}}$0"
+        ],
+        "description": "refmark ref"
+    },
+    "more": {
+        "prefix": "more",
+        "body": [
+            "<!--more-->"
+        ],
+        "description": "more"
+    },
+    "separator for deflists": {
+        "prefix": "sep",
+        "body": [
+            "<!--separator-->"
+        ],
+        "description": "separator for deflists"
+    },
+    "<br/> tag": {
+        "prefix": "br",
+        "body": [
+            "<br/>"
+        ],
+        "description": "<br/> tag"
+    },
+    "Percentage Range": {
+        "prefix": "per",
+        "body": [
+            "${1}%--${2}%$0"
+        ],
+        "description": "Percentage Range"
     }
 }

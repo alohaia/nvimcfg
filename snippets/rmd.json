@@ -1,0 +1,28 @@
+{
+    "R inline code": {
+        "prefix": "ric",
+        "body": [
+            "`r ${1:${TM_SELECTED_TEXT}}`$0"
+        ],
+        "description": "R inline code"
+    },
+    "R multiline code": {
+        "prefix": "rmc",
+        "body": [
+            "```{r${1:}, \"${2:chunk name}\", fig.cap=\"${3:caption}\"}}",
+            "${5:${TM_SELECTED_TEXT}}",
+            "```",
+            "$0"
+        ],
+        "description": "R multiline code"
+    },
+    "set Rmarkdown knitting options through knitr:opts_chunk$set()": {
+        "prefix": "rmd_options",
+        "body": [
+            "```{r Rmarkdown options, include=FALSE}",
+            "knitr::opts_chunk$set(echo = ${1|TRUE,FALSE|})",
+            "```"
+        ],
+        "description": "set Rmarkdown knitting options through knitr:opts_chunk$set()"
+    }
+}

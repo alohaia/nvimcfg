@@ -13,6 +13,80 @@
             "$0",
             "\\end{$1}"
         ]
+    },
+    "begin{} & end{}": {
+        "prefix": "beg",
+        "body": [
+            "\\begin{$1}",
+            "    ${2:${TM_SELECTED_TEXT}}",
+            "\\end{$1}$0"
+        ],
+        "description": "begin{} & end{}"
+    },
+    "figure envirenment": {
+        "prefix": "fig",
+        "body": [
+            "\\begin{figure}[ht]",
+            "    \\centering",
+            "    \\includegraphics[${1:width=\\\\textwidth}]{${2:filename}}",
+            "    \\caption{${3:caption}}",
+            "    \\label{fig:${4:label}}",
+            "\\end{figure}$0"
+        ],
+        "description": "figure envirenment"
+    },
+    "figure envirenment (2)": {
+        "prefix": "fullfig",
+        "body": [
+            "\\begin{figure}[ht]",
+            "    \\centering",
+            "    \\makebox[\\textwidth]{\\includegraphics[${1:width=\\\\textwidth}]{${2:filename}}}",
+            "    \\caption{${3:caption}}",
+            "    \\label{fig:${4:label}}",
+            "\\end{figure}$0"
+        ],
+        "description": "figure envirenment"
+    },
+    "table": {
+        "prefix": "tbl",
+        "body": [
+            "\\begin{table}",
+            "    \\centering",
+            "    \\begin{tabular}{${1:style}}",
+            "    \\hline",
+            "    $2",
+            "    \\hline",
+            "    $3",
+            "    \\hline",
+            "    \\end{tabular}",
+            "    \\caption{${4:caption}}",
+            "\\end{table}$0"
+        ],
+        "description": "table"
+    },
+    "Math": {
+        "prefix": "mk",
+        "body": [
+            "\\$\\$${1}\\$\\$$0"
+        ],
+        "description": "Math"
+    },
+    "equation": {
+        "prefix": "eq",
+        "body": [
+            "\\begin{equation}\\label{eq:${1:label}}",
+            "    ${2:${TM_SELECTED_TEXT}}",
+            "\\end{equation}$0"
+        ],
+        "description": "equation"
+    },
+    "Math (2)": {
+        "prefix": "dm",
+        "body": [
+            "\\\\[",
+            "${1:${TM_SELECTED_TEXT}}",
+            ".\\\\]$0"
+        ],
+        "description": "Math"
     }
 }
-

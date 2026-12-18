@@ -1,0 +1,9 @@
+{
+    "comment": {
+        "prefix": "//",
+        "body": [
+            "/* ${1:${TM_SELECTED_TEXT}} */$0"
+        ],
+        "description": "comment"
+    }
+}

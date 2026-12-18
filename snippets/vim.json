@@ -1,0 +1,12 @@
+{
+    "function": {
+        "prefix": "func",
+        "body": [
+            "fu! ${1:funcname}(${2:paramters})",
+            "\t${3}",
+            "endf",
+            "$0"
+        ],
+        "description": "function"
+    }
+}

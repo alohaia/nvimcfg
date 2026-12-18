@@ -1,0 +1,9 @@
+{
+    "multi-line comment": {
+        "prefix": "cmd",
+        "body": [
+            "--[[ ${0:${TM_SELECTED_TEXT}} ]]"
+        ],
+        "description": "multi-line comment"
+    }
+}

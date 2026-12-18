@@ -1,0 +1,27 @@
+{
+    "First heading": {
+        "prefix": "=",
+        "body": [
+            "= ${1:${TM_FILENAME_BASE}} =",
+            "$0"
+        ],
+        "description": "First heading"
+    },
+    "multi-line code": {
+        "prefix": "mcd",
+        "body": [
+            "{{{ $1",
+            "${2:${TM_SELECTED_TEXT}}",
+            "}}}",
+            "$0"
+        ],
+        "description": "multi-line code"
+    },
+    "See Also": {
+        "prefix": "sa",
+        "body": [
+            "See Also: $0"
+        ],
+        "description": "See Also"
+    }
+}
