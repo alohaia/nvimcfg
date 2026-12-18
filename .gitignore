@@ -4,3 +4,4 @@ tasks.ini
 lazy-lock.json
 nvim-pack-lock.json
 /memories
+/nvim.log
