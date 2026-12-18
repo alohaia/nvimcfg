@@ -3,7 +3,7 @@ local aus =  {
         pattern = '*',
         desc = 'Highlight just yanked text',
         callback = function ()
-            vim.highlight.on_yank {higroup='IncSearch', timeout=150, on_visual=true}
+            vim.hl.hl_op {higroup='IncSearch', timeout=150, on_visual=true}
         end
     }},
     -- https://www.reddit.com/r/neovim/comments/1lyuz6k/comment/n32ymm8/
