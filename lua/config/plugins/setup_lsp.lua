@@ -225,7 +225,7 @@ local blink_cmp_setup = function()
             ['<C-p>'] = { 'select_prev', 'fallback' },
             ['<Tab>'] = { 'snippet_forward', 'select_next', 'fallback' },
             ['<S-Tab>'] = { 'snippet_backward', 'select_prev', 'fallback' },
-            ['<CR>'] = { 'select_and_accept', 'fallback' },
+            -- ['<CR>'] = { 'select_and_accept', 'fallback' },
         },
         cmdline = { enabled = true },
         completion = {
@@ -267,6 +267,47 @@ local blink_cmp_setup = function()
             }
         },
         signature = { enabled = true }
+    })
+
+    local function keys(k)
+        return vim.api.nvim_replace_termcodes(k, true, false, true)
+    end
+
+    vim.api.nvim_create_autocmd('InsertEnter', {
+        group = vim.api.nvim_create_augroup('init_smart_cr', { clear = true }),
+        callback = function()
+            vim.keymap.set('i', '<CR>', function()
+                local ok_blink, blink = pcall(require, 'blink.cmp')
+                if ok_blink and blink.is_visible() then
+                    vim.schedule(function()
+                        if not blink.select_and_accept() then
+                            -- menu was visible but nothing acceptable, behave like <CR>
+                            vim.api.nvim_feedkeys(keys('<CR>'), 'ni', false)
+                        end
+                    end)
+                    return ''
+                end
+
+                local ok_npairs, npairs = pcall(require, 'nvim-autopairs')
+                local function autopairs_cr()
+                    return ok_npairs and npairs.autopairs_cr() or keys('<CR>')
+                end
+
+                if vim.fn.pumvisible() ~= 0 then
+                    if vim.fn.complete_info({ 'selected' }).selected ~= -1 then
+                        return keys('<C-y>')
+                    end
+                    return keys('<C-e>') .. autopairs_cr()
+                end
+
+                return autopairs_cr()
+            end, {
+                    buffer = 0,
+                    expr = true,
+                    replace_keycodes = false,
+                    desc = 'Accept completion or smart newline',
+                })
+        end,
     })
 end
 

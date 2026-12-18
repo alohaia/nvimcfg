@@ -1005,7 +1005,14 @@ local plugin_spcs = {
     spc_paste_image,
     gh('tpope/vim-surround'),
     gh('tpope/vim-repeat'),
-    gh('cohama/lexima.vim'), -- auto pairs
+    { src = gh('windwp/nvim-autopairs'), data = {
+        config = function()
+            require('nvim-autopairs').setup({
+                -- <CR> is dispatched in config of blink.cmp
+                map_cr = false,
+            })
+        end
+    }},
     gh('rafamadriz/friendly-snippets'),
 
     -- external
