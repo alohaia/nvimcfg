@@ -96,7 +96,6 @@ local filetype_options = {
         linebreak = true,
         breakindent = true,
         breakindentopt = 'list:-1,sbr',
-        syntax = "markdown",
     },
     ['rmd'] = {
         spell = true,
@@ -138,11 +137,25 @@ local filetype_options = {
 -------------------------
 -- set global options ---
 -------------------------
-if type(global_options) == 'table' then
-   for o,v in pairs(global_options) do
-       vim.opt[o] = v
-   end
+local function apply_options(opts)
+    for o,v in pairs(opts) do
+        if type(v) == 'table' and v.behavior and v.content then
+            local opt = vim.opt_local[o]
+            if v.behavior == 'append' then
+                opt:append(v.content)
+            elseif v.behavior == 'prepend' then
+                opt:prepend(v.content)
+            elseif v.behavior == 'remove' then
+                opt:remove(v.content)
+            else
+                error(('unknown option behavior %q for %q'):format(v.behavior, o))
+            end
+        else
+            vim.opt_local[o] = v
+        end
+    end
 end
+apply_options(global_options)
 
 ---------------------------
 -- Set filetype options ---
@@ -154,11 +167,8 @@ if type(filetype_options) == 'table' then
         group = aug_ft_options,
         pattern = filetypes,
         callback = function ()
-            for o,v in pairs(options) do
-                vim.opt_local[o] = v
-            end
+                apply_options(options)
         end
         })
     end
 end
-

@@ -574,7 +574,7 @@ local spc_paste_image = { src = gh('alohaia/paste-image.nvim'), data = {
                 img_name = get_img_name
             },
             markdown = {
-                img_dir = get_img_dir,        -- dir to create and put image in
+                img_dir = get_img_dir,    -- dir to create and put image in
                 rel_dir = get_rel_dir,    -- dir that {relpath} is relative to
                 affix = md_img_tmpl,
                 -- img_handler = function (args)
@@ -584,7 +584,7 @@ local spc_paste_image = { src = gh('alohaia/paste-image.nvim'), data = {
             },
             rmd = {
                 img_dir = get_img_dir,
-                img_dir_txt = get_rel_dir,
+                rel_dir = get_rel_dir,
                 affix = md_img_tmpl,
             },
         })
@@ -669,10 +669,18 @@ local spc_treesitter = { src = gh('nvim-treesitter/nvim-treesitter'), version = 
             'kitty', 'ssh_config'
         }
         require'nvim-treesitter'.install(ts_langs)
+        local parser_ft = {
+            latex = 'tex',
+            ssh_config = 'sshconfig',
+        }
+        local ts_fts = {}
+        for _, lang in ipairs(ts_langs) do
+            ts_fts[#ts_fts + 1] = parser_ft[lang] or lang
+        end
         vim.api.nvim_create_autocmd('FileType', {
-            pattern = ts_langs,
+            pattern = ts_fts,
             callback = function ()
-                vim.treesitter.start()
+                pcall(vim.treesitter.start)
                 vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
                 vim.wo[0][0].foldmethod = 'expr'
                 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -680,8 +688,9 @@ local spc_treesitter = { src = gh('nvim-treesitter/nvim-treesitter'), version = 
         })
 
         -- fold
+        -- nvim-treesitter 的 main 分支已无 autoload 函数，旧写法会在折叠计算时报 E117。
         vim.opt.foldmethod = 'expr'
-        vim.opt.foldexpr   = 'nvim_treesitter#foldexpr()'
+        vim.opt.foldexpr   = 'v:lua.vim.treesitter.foldexpr()'
         vim.opt.foldcolumn = 'auto:1'
     end
 }}
