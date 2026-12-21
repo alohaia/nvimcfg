@@ -151,7 +151,7 @@ local function apply_options(opts)
                 error(('unknown option behavior %q for %q'):format(v.behavior, o))
             end
         else
-            vim.opt_local[o] = v
+            vim.opt[o] = v
         end
     end
 end
